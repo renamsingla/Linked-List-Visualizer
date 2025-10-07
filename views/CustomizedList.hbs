@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List</title>
+    <link rel="stylesheet" href="/customizedList.css">
+</head>
+<body>
+    <h1 style="font-family:Verdana, Geneva, Tahoma, sans-serif; text-align:center"> CUSTOMIZED LIST </h1>
+
+    <div class="container">
+
+    <div class="add">
+
+    <form action="/addFirst" method="post" class="addfirst">
+    <input type="text" name="data" id="data" placeholder="enter data">
+    <button>add node at first</button>
+    </form>
+   <form action="/addLast" method="post" class="addlast">
+    <input type="text" name="data" id="data" placeholder="enter data">
+    <button>add node at last</button>
+    </form>
+
+    <form action="/addIndex" method="post" class="addindex">
+    <input type="text" name="data" id="data" placeholder="enter data">
+    <input type="text" name="index" id="index" placeholder="enter index">
+    <button>add node at index</button>
+    </form> 
+
+    </div>
+
+    <div class="delete">
+        <a href="/deleteFirst" class="deletefirst"><button>delete first node</button></a>
+        <br>
+        <a href="/deleteLast" class="deletelast"><button>delete last node</button></a>
+        <br>
+        <form action="/deleteIndex" method="post" class="deleteindex">
+        <input type="text" name="index" id="index" placeholder="enter index">
+        <button type="submit">delete node at index</button>
+        </form>
+    </div>
+
+
+    <div class="listclass">
+        <div class="list">
+        {{#each LinkedList as |nn|}}
+
+         <div class="node">
+            <div class="data">{{nn.data}}</div>
+         </div>
+
+         {{#unless @last}}
+         <div class="arrow">
+            <div class="line"></div>
+            <div class="point"></div>
+        </div>
+        {{/unless}}
+
+        {{/each}}
+        </div>
+        <span class="size" >SIZE OF THE LIST : {{LinkedList.length}} nodes</span>
+        <a href="/clear"><button class="clear">CLEAR</button></a>
+    </div>
+
+    <div class="getInfo">
+        <div class="info">
+            <div style="margin: 10px; text-decoration:underline; font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; font-weight:bold">
+                GET NODE INFORMATION </div>
+            <a href="/getFirst" class="getfirst"><button>Get First Node </button></a>
+            <br>
+
+            <a href="/getLast" class="getlast"><button>Get Last Node</button></a>
+            <br>
+
+            <form action="/getIndex" method="post" class="getindex">
+            <input type="text" name="index" id="index" placeholder="enter index">
+            <button>Get Node at Index</button>
+            </form>
+        </div>
+
+        <div class="textinfo">
+            {{#if indexNode}}
+            <div class="getindex">Index: {{index}} <br> Data: {{indexNode.data}}</div> 
+            <div class="next">
+                {{#if indexNode.next.data}}  Next Node: {{indexNode.next.data}} {{/if}}
+                {{#unless indexNode.next.data}}  Next Node: NULL {{/unless}}
+            </div>
+            {{/if}}
+        </div>
+
+    </div>
+
+    </div>
+
+</body>
+</html>
